@@ -3,8 +3,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import HomeStack from './home/HomeStack';
 import GenericWebView from '../screens/GenericWebView';
 import SettingsStack from './settings/SettingsStack';
-import { View, Text } from 'react-native';
 import { theme } from '../theme/colors';
+import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 
 export type TabParamList = {
   Home: undefined;
@@ -16,14 +16,6 @@ export type TabParamList = {
 
 const Tab = createBottomTabNavigator<TabParamList>();
 
-const LabelIcon = ({ label, focused }: { label: string; focused: boolean }) => (
-  <View style={{ alignItems: 'center' }}>
-    {/* Using text-based pseudo-icons to avoid extra deps */}
-    <Text style={{ color: focused ? theme.colors.tabIconActive : theme.colors.tabIcon, fontSize: 16 }}>⬤</Text>
-    <Text style={{ color: focused ? theme.colors.tabIconActive : theme.colors.tabIcon, fontSize: 12 }}>{label}</Text>
-  </View>
-);
-
 const TabsNavigator = () => {
   return (
     <Tab.Navigator
@@ -33,23 +25,47 @@ const TabsNavigator = () => {
           backgroundColor: theme.colors.cardDark,
           borderTopColor: theme.colors.divider,
         },
+        tabBarActiveTintColor: theme.colors.tabIconActive,
+        tabBarInactiveTintColor: theme.colors.tabIcon,
+        tabBarLabelStyle: { fontSize: 12, marginBottom: 6 },
+        tabBarIconStyle: { marginTop: 6 },
       }}
     >
       <Tab.Screen name="Home" component={HomeStack} options={{
         tabBarLabel: 'Home',
-        tabBarIcon: ({ focused }) => <LabelIcon label="Home" focused={focused} />,
+        tabBarIcon: ({ color, size }) => (
+          <MaterialCommunityIcons name="home-variant" color={color} size={22} />
+        ),
       }} />
       <Tab.Screen name="Articles" children={() => (
         <GenericWebView url="https://www.google.com" />
-      )} options={{ tabBarIcon: ({ focused }) => <LabelIcon label="Articles" focused={focused} /> }} />
+      )} options={{
+        tabBarLabel: 'Articles',
+        tabBarIcon: ({ color }) => (
+          <MaterialCommunityIcons name="book-open-page-variant" color={color} size={22} />
+        ),
+      }} />
       <Tab.Screen name="Posters" children={() => (
         <GenericWebView url="https://www.google.com" />
-      )} options={{ tabBarIcon: ({ focused }) => <LabelIcon label="Posters" focused={focused} /> }} />
+      )} options={{
+        tabBarLabel: 'Posters',
+        tabBarIcon: ({ color }) => (
+          <MaterialCommunityIcons name="image-multiple" color={color} size={22} />
+        ),
+      }} />
       <Tab.Screen name="Stories" children={() => (
         <GenericWebView url="https://www.google.com" />
-      )} options={{ tabBarIcon: ({ focused }) => <LabelIcon label="Stories" focused={focused} /> }} />
+      )} options={{
+        tabBarLabel: 'Stories',
+        tabBarIcon: ({ color }) => (
+          <MaterialCommunityIcons name="book" color={color} size={22} />
+        ),
+      }} />
       <Tab.Screen name="Settings" component={SettingsStack} options={{
-        tabBarIcon: ({ focused }) => <LabelIcon label="Settings" focused={focused} />,
+        tabBarLabel: 'Settings',
+        tabBarIcon: ({ color }) => (
+          <MaterialCommunityIcons name="cog" color={color} size={22} />
+        ),
       }} />
     </Tab.Navigator>
   );

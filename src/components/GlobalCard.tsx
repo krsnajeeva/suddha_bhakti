@@ -28,25 +28,25 @@ const GlobalCard: React.FC<Props> = ({ title, image, onPress, width = CARD_WIDTH
 
 const styles = StyleSheet.create({
   container: {
-    borderRadius: 14,
+    borderRadius: 16,
     overflow: 'hidden',
-    marginRight: 12,
+    marginRight: 16,
     backgroundColor: theme.colors.cardDark,
   },
   image: {
     width: '100%',
-    height: 110,
+    height: 128,
     backgroundColor: '#444',
   },
   footer: {
     backgroundColor: theme.colors.cardFooterPink,
-    paddingVertical: 6,
-    paddingHorizontal: 8,
+    paddingVertical: 8,
+    paddingHorizontal: 10,
   },
   title: {
     color: '#2a1c1c',
-    fontWeight: '600',
-    fontSize: 12,
+    fontWeight: '700',
+    fontSize: 13,
   },
 });
 

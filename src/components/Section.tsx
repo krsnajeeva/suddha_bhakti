@@ -27,6 +27,7 @@ const Section: React.FC<Props> = ({ title, data, onSeeAll }) => {
         keyExtractor={(it) => it.id}
         horizontal
         showsHorizontalScrollIndicator={false}
+        contentContainerStyle={{ paddingHorizontal: 16 }}
         renderItem={({ item }) => (
           <GlobalCard title={item.title} image={item.image} />
         )}
@@ -36,23 +37,23 @@ const Section: React.FC<Props> = ({ title, data, onSeeAll }) => {
 };
 
 const styles = StyleSheet.create({
-  container: { marginTop: 16 },
+  container: { marginTop: 24 },
   headerRow: {
     paddingHorizontal: 16,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    marginBottom: 8,
+    marginBottom: 12,
   },
   title: {
     color: theme.colors.textPrimary,
-    fontSize: 20,
-    fontWeight: '700',
+    fontSize: 22,
+    fontWeight: '800',
   },
   seeAll: {
     color: theme.colors.textPrimary,
     opacity: 0.9,
-    fontWeight: '600',
+    fontWeight: '700',
   },
 });
 
